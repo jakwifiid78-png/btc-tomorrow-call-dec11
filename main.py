@@ -1,21 +1,26 @@
-"""BTC Tomorrow: The Sharpest One-Line Call — make.fun entry.
+"""BTC-tomorrow one-line call for make.fun.
 
-Writes the one-line call to /output/entry.txt for judging.
+The call text lives in ENTRY below; running this file writes it
+verbatim to /output/entry.txt, creating the folder if needed.
 """
 
 import os
 
 ENTRY = (
-    "BTC closes tomorrow at $49,250 — a bounce off the $47,170 low as "
-    "three days of $809M spot-ETF dip-buying overwhelm post-Fed-hike selling."
+    "BTC closes tomorrow at $49,250 — a bounce off the $47,170 "
+    "low as three days of $809M spot-ETF dip-buying overwhelm "
+    "post-Fed-hike selling."
 )
 
+OUTPUT_DIR = "/output"
+OUTPUT_PATH = OUTPUT_DIR + "/entry.txt"
 
-def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
-        handle.write(ENTRY)
+
+def write_entry():
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8") as out:
+        out.write(ENTRY)
 
 
 if __name__ == "__main__":
-    main()
+    write_entry()
